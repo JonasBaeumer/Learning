@@ -6,7 +6,6 @@ import (
 	"strconv"
 )
 
-// TODO: declare ErrEmpty (a sentinel error).
 var ErrEmpty = errors.New("Empty")
 
 // RangeError reports an age outside 0..150.
@@ -14,7 +13,6 @@ type RangeError struct {
 	Age int
 }
 
-// TODO: make *RangeError satisfy the error interface.
 func (e *RangeError) Error() string {
 	return fmt.Sprintf("This age is out of range %d", e.Age)
 }
@@ -26,10 +24,10 @@ func ParseAge(s string) (int, error) {
 	}
 	n, err := strconv.Atoi(s)
 	if err != nil {
-		return 0, err
+		return 0, fmt.Errorf("Error %w", err)
 	}
 	if n < 0 || n > 150 {
-		return 0, fmt.Errorf("Error %w", &RangeError{n})
+		return 0, &RangeError{n}
 	}
 	return n, nil
 }
