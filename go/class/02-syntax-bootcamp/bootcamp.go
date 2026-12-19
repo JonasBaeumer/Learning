@@ -1,5 +1,7 @@
 package bootcamp
 
+import "math"
+
 // CountWords returns how often each word appears.
 func CountWords(words []string) map[string]int {
 	wordCount := map[string]int{}
@@ -23,7 +25,23 @@ func Evens(nums []int) []int {
 
 // MinMax returns the smallest and largest value. nums is never empty.
 func MinMax(nums []int) (int, int) {
-	panic("TODO")
+	// Edge case: nums could contain only one element
+	if len(nums) == 1 {
+		return nums[0], nums[0]
+	}
+
+	min := math.MaxInt
+	max := math.MinInt
+
+	for _, number := range nums {
+		if number < min {
+			min = number
+		}
+		if number > max {
+			max = number
+		}
+	}
+	return min, max
 }
 
 // Reverse returns s backwards. ASCII input only.
