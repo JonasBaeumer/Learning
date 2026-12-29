@@ -1,6 +1,7 @@
 package bootcamp
 
 import (
+	"errors"
 	"math"
 	"slices"
 )
@@ -51,11 +52,15 @@ func MinMax(nums []int) (int, int) {
 func Reverse(s string) string {
 	b := []byte(s)
 	slices.Reverse(b)
-	reverseString := string(b)
-	return reverseString
+	return string(b)
 }
 
 // FirstLong returns the first word longer than n, or an error if none is.
 func FirstLong(words []string, n int) (string, error) {
-	panic("TODO")
+	for _, word := range words {
+		if len(word) > n {
+			return word, nil
+		}
+	}
+	return "", errors.New("no word larger than this could be found")
 }
