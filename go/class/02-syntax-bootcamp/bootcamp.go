@@ -1,6 +1,9 @@
 package bootcamp
 
-import "math"
+import (
+	"math"
+	"slices"
+)
 
 // CountWords returns how often each word appears.
 func CountWords(words []string) map[string]int {
@@ -46,7 +49,10 @@ func MinMax(nums []int) (int, int) {
 
 // Reverse returns s backwards. ASCII input only.
 func Reverse(s string) string {
-	panic("TODO")
+	b := []byte(s)
+	slices.Reverse(b)
+	reverseString := string(b)
+	return reverseString
 }
 
 // FirstLong returns the first word longer than n, or an error if none is.
