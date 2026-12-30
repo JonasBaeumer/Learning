@@ -10,7 +10,7 @@ func (p *Playlist) Add(title string) {
 	p.Titles = append(p.Titles, title)
 }
 
-func (p Playlist) Count() int {
+func (p *Playlist) Count() int {
 	return len(p.Titles)
 }
 
