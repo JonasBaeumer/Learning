@@ -13,7 +13,9 @@ func TotalBirdCount(birdsPerDay []int) int {
 // BirdsInWeek returns the total bird count by summing
 // only the items belonging to the given week.
 func BirdsInWeek(birdsPerDay []int, week int) int {
-	panic("Please implement the BirdsInWeek() function")
+	end := week * 7
+	start := end - 7
+	return TotalBirdCount(birdsPerDay[start:end])
 }
 
 // FixBirdCountLog returns the bird counts after correcting
