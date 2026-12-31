@@ -21,10 +21,8 @@ func BirdsInWeek(birdsPerDay []int, week int) int {
 // FixBirdCountLog returns the bird counts after correcting
 // the bird counts for alternate days.
 func FixBirdCountLog(birdsPerDay []int) []int {
-	for i := range birdsPerDay {
-		if i%2 == 0 {
-			birdsPerDay[i] += 1
-		}
+	for i := 0; i < len(birdsPerDay); i += 2 {
+		birdsPerDay[i]++
 	}
 	return birdsPerDay
 }
